@@ -114,11 +114,10 @@ All styling lives in [static/style.css](static/style.css) — design tokens
 (colors, fonts, measure) are CSS variables at the top of the file. Templates
 are plain HTML; neither requires recompiling the tool.
 
-## Publishing to GitHub Pages (optional mirror)
+## Publishing to GitHub Pages
 
-`.github/workflows/pages.yml` builds the site on every push to `master` and
-copies `dist/` into a separate `palcodes/palcodes.github.io` repo, which GitHub
-Pages serves at https://palcodes.github.io. The one-time setup (create that
-repo, turn on Pages for `main`, add the `PAGES_DEPLOY_TOKEN` secret) is spelled
-out at the top of the workflow file. The workflow rewrites `url` in `site.conf`
-for its own checkout only, so self-hosting keeps its address.
+This repo is named `palcodes.github.io`, so GitHub Pages serves it at
+https://palcodes.github.io. `.github/workflows/pages.yml` builds the site on
+every push to `master` and deploys `dist/`. Set Settings > Pages > Source to
+"GitHub Actions" once. The workflow rewrites `url` in `site.conf` for its own
+checkout only, so self-hosting keeps its address.

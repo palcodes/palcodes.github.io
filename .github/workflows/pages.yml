@@ -1,12 +1,8 @@
-# Build the site with palsite and publish dist/ to the palcodes.github.io repo,
-# which GitHub Pages serves from the top of https://palcodes.github.io.
+# Build the site with palsite and publish dist/ with GitHub Pages, served at
+# https://palcodes.github.io (this repo is named palcodes.github.io).
 #
-# One-time setup (GitHub does not let a workflow do these for you):
-#   1. Create a public repo named palcodes.github.io (empty is fine).
-#   2. In that repo: Settings > Pages > "Deploy from a branch" > main, / (root).
-#   3. Create a fine-grained personal access token limited to that one repo with
-#      "Contents: Read and write", and save it in THIS repo under
-#      Settings > Secrets and variables > Actions as PAGES_DEPLOY_TOKEN.
+# One-time setting: Settings > Pages > Build and deployment > Source:
+# "GitHub Actions". Without it, Pages serves the repository root (README) as is.
 name: pages
 
 on:
@@ -16,6 +12,8 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
@@ -24,6 +22,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -39,24 +40,11 @@ jobs:
           ./palsite build
           touch dist/.nojekyll
 
-      - name: Publish dist/ to palcodes.github.io
-        env:
-          TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
-        run: |
-          if [ -z "$TOKEN" ]; then
-            echo "PAGES_DEPLOY_TOKEN is not set; see the setup notes at the top of this file." >&2
-            exit 1
-          fi
-          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/palcodes/palcodes.github.io.git" out
-          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a dist/. out/
-          cd out
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "nothing changed"
-          else
-            git commit -m "deploy ${GITHUB_SHA::7}"
-            git push
-          fi
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
