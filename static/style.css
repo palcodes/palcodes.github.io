@@ -132,7 +132,13 @@ body.landing { font-size: 12px; line-height: 18px; text-align: justify; }
 .soon { font-size: 8px; }
 
 .picture { height: 150px; width: 100%; background: var(--brand-accent); }
+.picture { position: relative; }
 .picture img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.eyes { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+.picture.alive .eyes { display: block; }
+.eyes .pupil { transition: transform 0.12s ease-out; }
+.eyes .lid { transform-box: fill-box; transform-origin: top; transform: scaleY(0); transition: transform 0.06s linear; }
+.picture.blink .lid { transform: scaleY(1); }
 
 .recent { margin-top: 22px; width: 100%; text-align: left; }
 .recent-head {

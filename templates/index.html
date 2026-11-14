@@ -28,8 +28,24 @@
             </div>
           </div>
         </div>
-        <div class="picture">
-          <img src="/img/me.png" alt="a photo of me"/>
+        <div class="picture" id="picture">
+          <img src="/img/me.png" alt="a drawing of me"/>
+          <svg class="eyes" viewBox="0 0 2572 2572" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <clipPath id="eye-l"><ellipse cx="1100" cy="1015" rx="132" ry="98"/></clipPath>
+              <clipPath id="eye-r"><ellipse cx="1475" cy="1015" rx="132" ry="98"/></clipPath>
+            </defs>
+            <g clip-path="url(#eye-l)">
+              <rect x="960" y="915" width="280" height="215" fill="#fff"/>
+              <g class="pupil"><ellipse cx="1097" cy="1005" rx="68" ry="31" fill="#333" stroke="#000" stroke-width="14"/></g>
+              <rect class="lid" x="960" y="915" width="280" height="215" fill="#ddd"/>
+            </g>
+            <g clip-path="url(#eye-r)">
+              <rect x="1335" y="915" width="280" height="215" fill="#fff"/>
+              <g class="pupil"><ellipse cx="1475" cy="1005" rx="68" ry="31" fill="#333" stroke="#000" stroke-width="14"/></g>
+              <rect class="lid" x="1335" y="915" width="280" height="215" fill="#ddd"/>
+            </g>
+          </svg>
         </div>
       </div>
 
@@ -44,12 +60,16 @@
           nearest server farm then to reach you, its quite fascinating isn't
           it! That you can just open your browser, type in my domain and get
           this page.<br/><br/>
-          I currently work as an embedded engineer at an EV startup, writing
-          firmware close to the metal, directly interacting with memory
-          mapped registers and getting the hardware to do what it's supposed
-          to. I also write C++, C# and Rust. I am a 2022 graduate, started
-          working on projects for clients since 2017 and I have picked up
-          quite a few lessons along the way.<br/><br/>
+          I work on data and distributed systems for a living, which is a
+          polite way of saying I spend my days worrying about what happens
+          when machines disagree, forget, or quietly stop answering. I can't
+          leave a system alone until I know what it does at the bottom, past
+          the abstraction and past the one beneath that, and the questions I
+          can't answer yet are what keep me reading at night. I reach for
+          C++, C# and Rust, whichever the problem deserves. I graduated in
+          2022, but I have been building things for other people since 2017,
+          long enough to have been wrong in most of the ways that teach you
+          something.<br/><br/>
           Seize the day.<br/>
           Gather ye rosebuds while ye may.<br/>
           &mdash; Robert Herrick's verse ( Dead Poet's Society )
@@ -192,6 +212,32 @@
         setStatus(STAGES[0].label);
         requestAnimationFrame(runStage);
       }, 400);
+    })();
+  </script>
+  <script>
+    // The drawing's eyes follow the cursor and blink now and then. A plain
+    // image sits underneath, so with scripts off you just see the drawing.
+    (function () {
+      var pic = document.getElementById('picture');
+      if (!pic) return;
+      var pupils = pic.querySelectorAll('.pupil');
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+      pic.classList.add('alive');
+      function look(x, y) {
+        var r = pic.getBoundingClientRect();
+        var dx = Math.max(-1, Math.min(1, (x - (r.left + r.width / 2)) / 260));
+        var dy = Math.max(-1, Math.min(1, (y - (r.top + r.height * 0.4)) / 200));
+        var s = 'translate(' + (dx * 42).toFixed(1) + 'px,' + (dy * 20).toFixed(1) + 'px)';
+        for (var i = 0; i < pupils.length; i++) pupils[i].style.transform = s;
+      }
+      document.addEventListener('mousemove', function (e) { look(e.clientX, e.clientY); });
+      function blink() {
+        pic.classList.add('blink');
+        setTimeout(function () { pic.classList.remove('blink'); }, 140);
+      }
+      (function loop() { setTimeout(function () { blink(); loop(); }, 2800 + Math.random() * 3600); })();
+      pic.addEventListener('click', blink);
     })();
   </script>
 </body>
