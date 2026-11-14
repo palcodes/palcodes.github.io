@@ -6,6 +6,7 @@
 #include "server.hpp"
 #include "build.hpp"
 #include "common.hpp"
+#include "gzip.hpp"
 
 #include <atomic>
 #include <chrono>
@@ -42,6 +43,10 @@ struct Entry {
     std::string mime;
     std::string etag;
     bool immutable = false;
+    // Text-like files also keep a gzip copy, made once at load time and served
+    // to browsers that ask for it. It has its own ETag, because the bytes differ.
+    std::string gz;
+    std::string gz_etag;
 };
 
 using Cache = std::unordered_map<std::string, std::shared_ptr<const Entry>>;
@@ -50,8 +55,18 @@ std::shared_mutex g_mu;
 std::shared_ptr<const Cache> g_cache;
 
 // Each connection gets a thread; past this many, new ones are dropped so a
-// flood of idle sockets can't exhaust the machine.
-constexpr int kMaxConns = 256;
+// flood of idle sockets can't exhaust the machine. A thread parked on an idle
+// socket costs almost nothing but its stack, so the cap is generous; the real
+// protection is how soon idle connections are cut (below).
+constexpr int kMaxConns = 1024;
+
+// How long a connection may sit silent. The first request gets a little
+// longer (slow phones, TLS proxies); once a request has been served, a browser
+// that wanted more would have asked within a moment. Short idle times matter
+// more than a big cap: slots / hold time is how many new connections per
+// second the server can take before it starts refusing people.
+constexpr int kFirstRequestIdleMs = 5000;
+constexpr int kKeepAliveIdleMs = 2000;
 std::atomic<int> g_conns{0};
 
 // A request head must arrive within this long, however slowly it trickles in.
@@ -79,6 +94,14 @@ const char *mime_for(const std::string &path) {
     return "application/octet-stream";
 }
 
+// Worth gzipping: text. Images and fonts (png, woff2) are already compressed.
+bool compressible(const std::string &mime) {
+    return mime.rfind("text/", 0) == 0 || mime.rfind("image/svg+xml", 0) == 0 ||
+           mime.rfind("application/xml", 0) == 0 || mime.rfind("application/json", 0) == 0 ||
+           mime.rfind("application/javascript", 0) == 0 ||
+           mime.rfind("application/manifest+json", 0) == 0;
+}
+
 std::shared_ptr<const Cache> load_cache(const fs::path &dir) {
     auto cache = std::make_shared<Cache>();
     if (!fs::exists(dir)) return cache;
@@ -93,6 +116,14 @@ std::shared_ptr<const Cache> load_cache(const fs::path &dir) {
         ent->etag = et;
         ent->immutable = !ends_with(rel, ".html") && !ends_with(rel, ".xml") &&
                          !ends_with(rel, ".txt") && !ends_with(rel, ".css");
+        if (compressible(ent->mime) && ent->body.size() >= 200) {
+            std::string gz = gzip_compress(ent->body);
+            if (gz.size() + 32 < ent->body.size()) { // keep it only if it really helps
+                std::snprintf(et, sizeof et, "\"%016llx-g\"", (unsigned long long)fnv1a(gz));
+                ent->gz = std::move(gz);
+                ent->gz_etag = et;
+            }
+        }
         (*cache)["/" + rel] = ent;
     }
     return cache;
@@ -151,23 +182,27 @@ void send_all(sock_t c, const char *data, size_t len) {
 }
 
 void respond(sock_t c, int code, const char *status, const Entry *ent,
-             bool head, bool keep_alive, bool not_modified) {
+             bool head, bool keep_alive, bool not_modified, bool use_gz = false) {
     std::string h = "HTTP/1.1 " + std::to_string(code) + " " + status + "\r\n";
     h += "X-Content-Type-Options: nosniff\r\n"
          "X-Frame-Options: DENY\r\n"
          "Referrer-Policy: strict-origin-when-cross-origin\r\n";
+    const bool gz = ent && use_gz && !ent->gz.empty();
     if (ent) {
         h += "Content-Type: " + ent->mime + "\r\n";
-        h += "ETag: " + ent->etag + "\r\n";
+        h += "ETag: " + (gz ? ent->gz_etag : ent->etag) + "\r\n";
+        if (!ent->gz.empty()) h += "Vary: Accept-Encoding\r\n";
+        if (gz) h += "Content-Encoding: gzip\r\n";
         h += ent->immutable ? "Cache-Control: public, max-age=86400\r\n"
                             : "Cache-Control: no-cache\r\n";
     }
-    size_t body_len = (ent && !not_modified) ? ent->body.size() : 0;
+    const std::string *payload = gz ? &ent->gz : (ent ? &ent->body : nullptr);
+    size_t body_len = (payload && !not_modified) ? payload->size() : 0;
     h += "Content-Length: " + std::to_string(not_modified ? 0 : body_len) + "\r\n";
     h += keep_alive ? "Connection: keep-alive\r\n" : "Connection: close\r\n";
     h += "\r\n";
     send_all(c, h.data(), h.size());
-    if (!head && !not_modified && ent) send_all(c, ent->body.data(), ent->body.size());
+    if (!head && !not_modified && payload) send_all(c, payload->data(), payload->size());
 }
 
 void redirect(sock_t c, const std::string &to, bool keep_alive) {
@@ -197,14 +232,18 @@ bool has_body(const std::string &head) {
     return false;
 }
 
-void handle_client(sock_t c) {
+void set_idle_timeout(sock_t c, int ms) {
 #ifdef _WIN32
-    DWORD tv = 8000;
+    DWORD tv = (DWORD)ms;
     setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, (const char *)&tv, sizeof tv);
 #else
-    struct timeval tv{8, 0};
+    struct timeval tv{ms / 1000, (ms % 1000) * 1000};
     setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
 #endif
+}
+
+void handle_client(sock_t c) {
+    set_idle_timeout(c, kFirstRequestIdleMs);
     int one = 1;
     setsockopt(c, IPPROTO_TCP, TCP_NODELAY, (const char *)&one, sizeof one);
 
@@ -246,6 +285,17 @@ void handle_client(sock_t c) {
         if (ip != std::string::npos) {
             size_t end = head.find("\r\n", ip);
             inm = trim(head.substr(ip + 14, end - ip - 14));
+        }
+
+        // Does the browser accept gzip? (Every real one does; curl needs --compressed.)
+        bool accepts_gz = false;
+        {
+            size_t ap = lhead.find("accept-encoding:");
+            if (ap != std::string::npos) {
+                size_t end = lhead.find("\r\n", ap);
+                std::string v = lhead.substr(ap + 16, end == std::string::npos ? std::string::npos : end - ap - 16);
+                accepts_gz = v.find("gzip") != std::string::npos && v.find("gzip;q=0") == std::string::npos;
+            }
         }
 
         // Nothing here takes a request body, and bodies are never read: an
@@ -302,12 +352,13 @@ void handle_client(sock_t c) {
             const Entry *nf = it != cache->end() ? it->second.get() : nullptr;
             Entry empty{ "404 not found\n", "text/plain; charset=utf-8", "\"0\"", false };
             respond(c, 404, "Not Found", nf ? nf : &empty, is_head, keep_alive, false);
-        } else if (!inm.empty() && inm == ent->etag) {
-            respond(c, 304, "Not Modified", ent, is_head, keep_alive, true);
+        } else if (!inm.empty() && inm == (accepts_gz && !ent->gz.empty() ? ent->gz_etag : ent->etag)) {
+            respond(c, 304, "Not Modified", ent, is_head, keep_alive, true, accepts_gz);
         } else {
-            respond(c, 200, "OK", ent, is_head, keep_alive, false);
+            respond(c, 200, "OK", ent, is_head, keep_alive, false, accepts_gz);
         }
         if (!keep_alive) { CLOSESOCK(c); return; }
+        set_idle_timeout(c, kKeepAliveIdleMs); // waiting for the next request on this connection
     }
     CLOSESOCK(c);
 }
