@@ -1,0 +1,62 @@
+# Build the site with palsite and publish dist/ to the palcodes.github.io repo,
+# which GitHub Pages serves from the top of https://palcodes.github.io.
+#
+# One-time setup (GitHub does not let a workflow do these for you):
+#   1. Create a public repo named palcodes.github.io (empty is fine).
+#   2. In that repo: Settings > Pages > "Deploy from a branch" > main, / (root).
+#   3. Create a fine-grained personal access token limited to that one repo with
+#      "Contents: Read and write", and save it in THIS repo under
+#      Settings > Secrets and variables > Actions as PAGES_DEPLOY_TOKEN.
+name: pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build palsite
+        run: make
+
+      - name: Render the site for Pages
+        run: |
+          # Feed links and canonical URLs should point at the Pages address,
+          # not the self-hosted one that site.conf names. This only edits the
+          # CI checkout, never the repository.
+          sed -i 's|^url = .*|url = https://palcodes.github.io|' site.conf
+          ./palsite build
+          touch dist/.nojekyll
+
+      - name: Publish dist/ to palcodes.github.io
+        env:
+          TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "PAGES_DEPLOY_TOKEN is not set; see the setup notes at the top of this file." >&2
+            exit 1
+          fi
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/palcodes/palcodes.github.io.git" out
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a dist/. out/
+          cd out
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git commit -m "deploy ${GITHUB_SHA::7}"
+            git push
+          fi

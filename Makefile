@@ -3,7 +3,7 @@
 #   make release    -> static binary for deployment
 CXX      ?= g++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
-SRC      := src/main.cpp src/org.cpp src/mathml.cpp src/build.cpp src/server.cpp
+SRC      := src/main.cpp src/org.cpp src/mathml.cpp src/build.cpp src/server.cpp src/gzip.cpp
 
 # Note: the output is deliberately NOT named "site.exe" — Windows Smart App
 # Control has a cached bad-reputation verdict for that generic name.

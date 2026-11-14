@@ -350,7 +350,7 @@ void handle_client(sock_t c) {
         if (!ent) {
             auto it = cache->find("/404.html");
             const Entry *nf = it != cache->end() ? it->second.get() : nullptr;
-            Entry empty{ "404 not found\n", "text/plain; charset=utf-8", "\"0\"", false };
+            Entry empty{ "404 not found\n", "text/plain; charset=utf-8", "\"0\"", false, "", "" };
             respond(c, 404, "Not Found", nf ? nf : &empty, is_head, keep_alive, false);
         } else if (!inm.empty() && inm == (accepts_gz && !ent->gz.empty() ? ent->gz_etag : ent->etag)) {
             respond(c, 304, "Not Modified", ent, is_head, keep_alive, true, accepts_gz);
