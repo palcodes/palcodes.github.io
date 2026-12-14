@@ -5,239 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>{{site_title}}</title>
   <meta name="description" content="{{site_description}}"/>
+  {{include:theme.html}}
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="/style.css"/>
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{site_title}}"/>
   <link rel="icon" type="image/svg+xml" href="/img/logopal.svg"/>
 </head>
 <body class="landing">
-  <div class="land-container">
-    <div class="land-row">
-      <div class="land-left">
-        <div class="poster-box">
-          <img class="poster-logo" src="/img/logopal.svg" alt="aayush pal"/>
-          <div class="poster-nav">
-            <div class="poster-nav-list">
-              <a href="/words/">/ words</a>
-              <a href="/reads/">/ reading</a>
-              <a href="/now/">/ now</a>
-            </div>
-            <div class="poster-nav-list">
-              <a href="/bookmarks/">/ bookmarks</a>
-              <a href="/uses/">/ tools</a>
-              <a href="#">/ studio <span class="soon">(coming soon)</span></a>
-            </div>
-          </div>
-        </div>
-        <div class="picture" id="picture">
-          <img src="/img/me.png" alt="a drawing of me"/>
-          <svg class="eyes" viewBox="0 0 2572 2572" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <clipPath id="eye-l"><ellipse cx="1100" cy="1015" rx="132" ry="98"/></clipPath>
-              <clipPath id="eye-r"><ellipse cx="1475" cy="1015" rx="132" ry="98"/></clipPath>
-            </defs>
-            <g clip-path="url(#eye-l)">
-              <rect x="960" y="915" width="280" height="215" fill="#fff"/>
-              <g class="pupil"><ellipse cx="1097" cy="1005" rx="68" ry="31" fill="#333" stroke="#000" stroke-width="14"/></g>
-              <rect class="lid" x="960" y="915" width="280" height="215" fill="#ddd"/>
-            </g>
-            <g clip-path="url(#eye-r)">
-              <rect x="1335" y="915" width="280" height="215" fill="#fff"/>
-              <g class="pupil"><ellipse cx="1475" cy="1005" rx="68" ry="31" fill="#333" stroke="#000" stroke-width="14"/></g>
-              <rect class="lid" x="1335" y="915" width="280" height="215" fill="#ddd"/>
-            </g>
-          </svg>
-        </div>
-      </div>
+  {{include:nav.html}}
 
-      <div class="land-right">
-        <div class="wf">
-          <canvas id="wf-canvas" height="140"></canvas>
-          <p class="wf-status" id="wf-status">&mdash;</p>
-        </div>
-        <p>
-          Hello Earth citizen! This page has travelled through physical
-          optical cables, literally bouncing light all the way to the
-          nearest server farm then to reach you, its quite fascinating isn't
-          it! That you can just open your browser, type in my domain and get
-          this page.<br/><br/>
-          I work on data and distributed systems for a living, which is a
-          polite way of saying I spend my days worrying about what happens
-          when machines disagree, forget, or quietly stop answering. I can't
-          leave a system alone until I know what it does at the bottom, past
-          the abstraction and past the one beneath that, and the questions I
-          can't answer yet are what keep me reading at night. I reach for
-          C++, C# and Rust, whichever the problem deserves. I graduated in
-          2022, but I have been building things for other people since 2017,
-          long enough to have been wrong in most of the ways that teach you
-          something.<br/><br/>
-          Seize the day.<br/>
-          Gather ye rosebuds while ye may.<br/>
-          &mdash; Robert Herrick's verse ( Dead Poet's Society )
-        </p>
+  <main class="home-text">
+    <!-- The things he carries are quiet links: hair, eyes, straps,
+         watch. They repeat the menu, so they are kept out of the tab order and
+         hidden from screen readers. -->
+    <div class="picture">
+      <div class="figure" id="picture">
+      <img src="/img/me-box.png" width="800" height="800" alt="a drawing of me"/>
+      <svg viewBox="0 0 2572 2572" aria-hidden="true">
+        <defs>
+          <path id="eye" d="M950 975C950 935 965 922 990 920C1060 916 1150 916 1190 921C1225 926 1240 945 1240 985C1238 1040 1215 1075 1170 1095C1140 1112 1115 1122 1090 1122C1040 1120 1005 1100 985 1065C965 1040 950 1010 950 975Z"/>
+          <clipPath id="eye-l"><use href="#eye"/></clipPath>
+          <clipPath id="eye-r"><use href="#eye" transform="matrix(-1 0 0 1 2572 0)"/></clipPath>
+        </defs>
+        <g class="eyes">
+          <g clip-path="url(#eye-l)">
+            <rect x="940" y="910" width="310" height="220" fill="#fff"/>
+            <rect class="pupil" x="1035" y="977" width="126" height="56" rx="28" fill="#333" stroke="#000" stroke-width="14"/>
+            <rect class="lid" x="940" y="910" width="310" height="220" fill="#ddd"/>
+          </g>
+          <g clip-path="url(#eye-r)">
+            <rect x="1322" y="910" width="310" height="220" fill="#fff"/>
+            <rect class="pupil" x="1410" y="977" width="126" height="56" rx="28" fill="#333" stroke="#000" stroke-width="14"/>
+            <rect class="lid" x="1322" y="910" width="310" height="220" fill="#ddd"/>
+          </g>
+        </g>
+        <g class="spots" transform="translate(570 270) scale(2)">
+          <a tabindex="-1" href="/words/"><path d="M170 320H130V190L102 160L125 95L160 45L380 12L475 42L585 100L592 160L580 320H545V200L475 175L440 135L325 145L220 220L170 225Z"/></a>
+          <a tabindex="-1" href="/reads/"><path d="M184 320H342V375L264 432L184 385ZM374 320H532V385L452 432L374 375Z"/></a>
+          <a tabindex="-1" href="/bookmarks/"><path d="M158 640L200 588L262 586L276 650L262 780L225 900L108 1002L98 940L160 800ZM470 588L530 594L572 645L556 780L628 910L608 1005L545 930L490 800Z"/></a>
+        </g>
+      </svg>
+      <button class="badge" id="badge" type="button" aria-label="Change the page colour"></button>
       </div>
     </div>
-  </div>
+    <p>
+      I work on data and distributed systems for a living, which is a polite
+      way of saying I spend my days worrying about what happens when machines
+      disagree, forget, or quietly stop answering.
+    </p>
+    <p>
+      I can't leave a system alone until I know what it does at the bottom,
+      past the abstraction and past the one beneath that, and the questions I
+      can't answer yet are what keep me reading at night.
+    </p>
+    <p>
+      I work with Go, C/C++, Python, C#, Rust, Java. And although I graduated
+      in 2022, I have been building dependable and scalable software
+      professionally since 2017.
+    </p>
+    <p class="verse">
+      Seize the day.<br/>
+      Gather ye rosebuds while ye may.<br/>
+      &mdash; Robert Herrick's verse (Dead Poets Society)
+    </p>
+  </main>
+
   <script>
-    // Carrier-signal animation: a handshake sequence of square pulses,
-    // settling into a continuous sine wave. The only script on the site —
-    // hand-written, no dependencies, ~70 lines. Reads its stroke color from
-    // the page's own --ink token so it always matches the palette.
-    (function () {
-      const c = document.getElementById('wf-canvas');
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      const statusEl = document.getElementById('wf-status');
-      const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#1b2023';
-
-      function resize() {
-        c.width = c.offsetWidth * devicePixelRatio;
-        c.height = 140 * devicePixelRatio;
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.scale(devicePixelRatio, devicePixelRatio);
-      }
-
-      const W = () => c.offsetWidth;
-      const H = 140;
-      const MID  = H * 0.5;
-      const BASE = H * 0.65;
-      const TOP  = H * 0.2;
-
-      const STAGES = [
-        { label: 'DNS lookup → resolving pal.codes',       pulseH: TOP },
-        { label: 'TCP handshake → SYN / SYN-ACK / ACK',    pulseH: H * 0.28 },
-        { label: 'TLS handshake → exchanging certificates', pulseH: H * 0.15 },
-        { label: 'HTTP GET / → request sent',              pulseH: H * 0.32 },
-        { label: 'Response received → 200 OK',             pulseH: H * 0.22 },
-      ];
-
-      const PULSE_W  = 0.15;
-      const DURATION = 1600;
-      const PAUSE    = 280;
-      const CYCLE_PX = 60;
-      const AMP      = 22;
-      const FADE_MS  = 1200;
-
-      let stageIndex = 0;
-      let pulseStart = null;
-      let sineT      = 0;
-      let fadeStart  = null;
-
-      function setStatus(txt) {
-        statusEl.style.opacity = 0;
-        setTimeout(() => { statusEl.textContent = txt; statusEl.style.opacity = 1; }, 150);
-      }
-
-      function clearCanvas() { ctx.clearRect(0, 0, W(), H); }
-
-      function drawPulseFrame(progress, pulseTop) {
-        const w = W();
-        const pulseW   = w * PULSE_W;
-        const leading  = progress * (w + pulseW);
-        const trailing = leading - pulseW;
-
-        clearCanvas();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 1;
-        ctx.lineJoin = 'miter';
-        ctx.beginPath();
-        ctx.moveTo(0, BASE);
-
-        if (trailing > 0) ctx.lineTo(Math.min(trailing, w), BASE);
-
-        if (trailing < w && leading > 0) {
-          const x0 = Math.max(trailing, 0);
-          const x1 = Math.min(leading, w);
-          if (trailing >= 0) { ctx.lineTo(x0, BASE); ctx.lineTo(x0, pulseTop); }
-          else { ctx.moveTo(x0, pulseTop); }
-          ctx.lineTo(x1, pulseTop);
-          if (leading <= w) ctx.lineTo(x1, BASE);
-        }
-
-        ctx.lineTo(w, BASE);
-        ctx.stroke();
-      }
-
-      function easeInOut(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
-
-      function drawSineFrame(amp) {
-        const w = W();
-        clearCanvas();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        for (let x = 0; x < w; x++) {
-          const y = MID - amp * Math.sin(((x + sineT) / CYCLE_PX) * Math.PI * 2);
-          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        sineT = (sineT + 1.5) % CYCLE_PX;
-      }
-
-      function loopSine(ts) {
-        if (!fadeStart) fadeStart = ts;
-        const elapsed = ts - fadeStart;
-        const amp = AMP * easeInOut(Math.min(elapsed / FADE_MS, 1));
-        drawSineFrame(amp);
-        requestAnimationFrame(loopSine);
-      }
-
-      function runStage(ts) {
-        if (!pulseStart) pulseStart = ts;
-        const progress = Math.min((ts - pulseStart) / DURATION, 1);
-        drawPulseFrame(progress, STAGES[stageIndex].pulseH);
-
-        if (progress < 1) { requestAnimationFrame(runStage); return; }
-
-        stageIndex++;
-        if (stageIndex < STAGES.length) {
-          setTimeout(() => {
-            setStatus(STAGES[stageIndex].label);
-            pulseStart = null;
-            requestAnimationFrame(runStage);
-          }, PAUSE);
-        } else {
-          setStatus('connection complete.');
-          setTimeout(() => {
-            setStatus('carrier signal active');
-            fadeStart = null;
-            requestAnimationFrame(loopSine);
-          }, 400);
-        }
-      }
-
-      window.addEventListener('resize', resize);
-      resize();
-
-      setTimeout(() => {
-        setStatus(STAGES[0].label);
-        requestAnimationFrame(runStage);
-      }, 400);
-    })();
+    // The red badge on his strap steps through the page colours.
+    document.getElementById('badge').addEventListener('click', function () {
+      var all = ['concrete', 'butter', 'fog', 'salt', 'black'];
+      var root = document.documentElement;
+      var now = root.dataset.colour || (matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'concrete');
+      var next = all[(all.indexOf(now) + 1) % all.length];
+      root.dataset.colour = next;
+      try { localStorage.setItem('colour', next); } catch (e) {}
+    });
   </script>
   <script>
-    // The drawing's eyes follow the cursor and blink now and then. A plain
-    // image sits underneath, so with scripts off you just see the drawing.
+    // The eyes follow the pointer (or a touch) and blink now and then. With
+    // scripts off or reduced motion you just see the drawing.
     (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var pic = document.getElementById('picture');
-      if (!pic) return;
       var pupils = pic.querySelectorAll('.pupil');
-      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) return;
       pic.classList.add('alive');
-      function look(x, y) {
+      function look(e) {
         var r = pic.getBoundingClientRect();
-        var dx = Math.max(-1, Math.min(1, (x - (r.left + r.width / 2)) / 260));
-        var dy = Math.max(-1, Math.min(1, (y - (r.top + r.height * 0.4)) / 200));
-        var s = 'translate(' + (dx * 42).toFixed(1) + 'px,' + (dy * 20).toFixed(1) + 'px)';
-        for (var i = 0; i < pupils.length; i++) pupils[i].style.transform = s;
+        var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 260));
+        var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.33)) / 200));
+        var s = 'translate(' + (dx * 56).toFixed(1) + 'px,' + (dy * 34).toFixed(1) + 'px)';
+        pupils.forEach(function (p) { p.style.transform = s; });
       }
-      document.addEventListener('mousemove', function (e) { look(e.clientX, e.clientY); });
-      function blink() {
-        pic.classList.add('blink');
-        setTimeout(function () { pic.classList.remove('blink'); }, 140);
-      }
-      (function loop() { setTimeout(function () { blink(); loop(); }, 2800 + Math.random() * 3600); })();
-      pic.addEventListener('click', blink);
+      document.addEventListener('pointermove', look);
+      document.addEventListener('pointerdown', look);
+      (function loop() {
+        setTimeout(function () {
+          pic.classList.add('blink');
+          setTimeout(function () { pic.classList.remove('blink'); }, 140);
+          loop();
+        }, 2800 + Math.random() * 3600);
+      })();
     })();
   </script>
 </body>

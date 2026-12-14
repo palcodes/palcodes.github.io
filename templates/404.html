@@ -4,16 +4,17 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>404 &middot; {{site_title}}</title>
+  {{include:theme.html}}
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="/style.css"/>
   <link rel="icon" type="image/svg+xml" href="/img/logopal.svg"/>
 </head>
 <body class="reading">
   {{include:nav.html}}
   <main class="page">
-    <h1 class="list-title">404<span class="tick">.</span></h1>
+    <h1 class="art-title">404</h1>
     <p class="list-blurb">This page does not exist. Head <a href="/">home</a> or browse the
     <a href="/words/">words</a>.</p>
-    {{include:footer.html}}
   </main>
 </body>
 </html>

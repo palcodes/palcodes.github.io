@@ -1,4 +1,4 @@
-#+TITLE: uses
+#+TITLE: tools
 #+DESCRIPTION: Software and hardware I use.
 
 I like to use open source versions of tools out there, hope is to be

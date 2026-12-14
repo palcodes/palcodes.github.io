@@ -1,0 +1,14 @@
+<script>
+    // Runs before the page paints, so a remembered colour never flashes.
+    // Colours live in style.css; the badge on the home page switches them.
+    (function () {
+      function apply() {
+        try {
+          var t = localStorage.getItem('colour');
+          if (t) document.documentElement.dataset.colour = t;
+        } catch (e) {}
+      }
+      apply();
+      addEventListener('pageshow', apply); // back button restores old pages
+    })();
+  </script>
