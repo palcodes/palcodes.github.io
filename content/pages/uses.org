@@ -6,15 +6,13 @@ able to build a lot of them on my own.
 
 * Software
 
-- Mac OS :: Basically on it until I figure out a perfect laptop that runs with dualboot.
-- Arc / Firefox :: Browser — Arc on Mac, Firefox on Linux
-- MetaText / Elk :: Mastodon — Mobile / Desktop
+- Brave :: Browser
 - Emacs :: Where all of this gets written. Org-mode is home.
-- Cursor :: Been trying this new AI focused VSCode spin off
+- Zed :: Code editor
+- VS Code :: Code editor
 - Alacritty :: For terminal
 - Vore :: For RSS [[https://vore.website][vore.website]]
 - VLC :: For video content
-- Spotify / Soundcloud :: For audio content
 
 * Hardware
 

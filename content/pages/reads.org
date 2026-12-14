@@ -6,14 +6,21 @@ as I read more, kind of like my tracker.
 
 * Reading
 
+- David Foster Wallace :: Infinite Jest
 - Haruki Murakami :: [[https://www.goodreads.com/book/show/24013720-wind-pinball][Wind/Pinball: Two Novels]]
 - Oscar Levin :: [[https://discrete.openmathbooks.org/dmoi3.html][Discrete Mathematics: An Open Introduction]]
+- Matt Haig :: The Midnight Library
+- Henry David Thoreau :: Walden
 
 * To Read
 
-- Nassim Taleb :: The Black Swan & Fooled by Randomness
-- Douglas Hofstadter :: Gödel, Escher, Bach: an Eternal Golden Braid
-- Harold Abelson :: Structure and Interpretation of Computer Programs (SICP)
+- Fyodor Dostoevsky :: The Brothers Karamazov
+- Herman Melville :: Moby-Dick
+- George Orwell :: Nineteen Eighty-Four
+- Jorge Luis Borges :: Ficciones
+- Plato :: The Republic
+- Viktor Frankl :: Man's Search for Meaning
+- Carl Sagan :: Cosmos
 
 * Read
 
@@ -23,3 +30,25 @@ as I read more, kind of like my tracker.
 - Akio Morita :: Made in Japan
 - Isaac Asimov :: Foundation and Earth
 - Charles Petzold :: CODE
+- Fyodor Dostoevsky :: Crime and Punishment
+- Leo Tolstoy :: The Death of Ivan Ilyich
+- Franz Kafka :: The Trial
+- Albert Camus :: The Myth of Sisyphus
+- Hermann Hesse :: Siddhartha
+- Aldous Huxley :: Brave New World
+- Walt Whitman :: Leaves of Grass
+- Rainer Maria Rilke :: Letters to a Young Poet
+- Seneca :: Letters from a Stoic
+- Michel de Montaigne :: Essays
+- Ralph Waldo Emerson :: Self-Reliance
+- Friedrich Nietzsche :: Thus Spoke Zarathustra
+- Robert M. Pirsig :: Zen and the Art of Motorcycle Maintenance
+- Charles Darwin :: On the Origin of Species
+- Henri Poincaré :: Science and Hypothesis
+- G. H. Hardy :: A Mathematician's Apology
+- Erwin Schrödinger :: What Is Life?
+- Thomas Kuhn :: The Structure of Scientific Revolutions
+- Richard Feynman :: Surely You're Joking, Mr. Feynman!
+- Nassim Taleb :: The Black Swan & Fooled by Randomness
+- Douglas Hofstadter :: Gödel, Escher, Bach: an Eternal Golden Braid
+- Harold Abelson :: Structure and Interpretation of Computer Programs (SICP)

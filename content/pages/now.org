@@ -3,11 +3,11 @@
 
 This is a list of things I am upto nowadays.
 
-I believe a great character of a person is defined by the small steps
-they take to reach their goals. If you want to read more about what is
-the purpose behind adding a /now/ page, you can do so
-[[https://nownownow.com/about][here]].
+The past is memory and the future is a guess. Character is built in
+the only place left: now, one small step at a time. These are mine.
+([[https://nownownow.com/about][Why a now page?]])
 
+- Work :: Senior software developer, 2026 to present.
 - Math :: Diving into some pure math to activate some dead brain cells. \\
   Update: Time to head into some applications soon.
 - Build products :: Open to working on interesting foundational ideas. \\
