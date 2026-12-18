@@ -2,45 +2,43 @@
 #+DATE: 2023-11-12
 #+SUBTITLE: On the systems great engineers keep.
 
-I have been fortunate enough to have worked with and met a lot of
-great engineers in my life, and would love to meet more. I have
-written some personal logs on what I have learnt from each experience,
-but this article captures a singular pick that I have noticed with
-almost everyone I have met, that they all have a routine, a system.
-Not a timetable, not a specifically defined set of hours where they
-work in focus. But it's a system they have kept or built for
-themselves over time where they have now become immune to changes in
-their environment, days and other parameters. Nothing can break their
-focus, their processes and their productivity.
+I have been fortunate enough to work with and meet some excellent
+software engineers, and I would definitely love to meet more. I keep
+personal logs of what I have learnt from each of them, but this
+article captures the one thing I have noticed in almost everyone I
+have met: they all have a routine, a system. Not a timetable, not a
+fixed set of hours for focused work, but a system they have built for
+themselves over time, one that makes them immune to changes in their
+environment, their days and everything else. Nothing can break their
+focus, their processes or their productivity.
 
-I believe I have been able to achieve some of that myself. Here goes:
+I believe I have achieved some of that myself. Here goes:
 
-I wake up anywhere around 4 to 6 AM, that gives me a lot of control on
-how I steer my day ahead. Then I work on the most primary task for the
-day. But making sure that it needs to be wrapped up with a run before
-8. I allow myself to be creative during these hours.
+I wake up between 4 and 6 AM, which gives me a lot of control over how
+I steer the day ahead. Then I work on the most important task of the
+day, making sure to wrap it up in time for a run before 8. I allow
+myself to be creative during these hours.
 
-Then I return home, making myself some coffee. During this hour, I
-talk to my partner due to time difference. And then I get back to plan
-for the day, this is where I have set a strict time rule for 10AM to
-4PM - no unnecessary social interactions or other dopamine hits unless
-for work or pre-decided. This is the time that I believe allows me to
-build patience and discipline. A lot of distraction due to mobile
-usage, social media, videos can happen during this time if not curbed.
+Then I return home and make myself some coffee. I spend this hour
+talking to my partner, because of the time difference. Then I get back
+to planning the day. From 10 AM to 4 PM I follow a strict rule: no
+unnecessary social interactions or other dopamine hits unless they are
+for work or decided in advance. I believe this is what builds my
+patience and discipline. Phones, social media and videos can be a huge
+distraction during these hours if not curbed.
 
-Usually end my day after this with some logging about the day, and
-some light exercise, or yoga. I do some reading wherever I walk to,
-usually to a cafe nearby. Sometimes I like to code a little more
-before I sleep, but I have noticed that destroys my ability to sleep
-then.
+I usually end the day with some logging, and some light exercise or
+yoga. I do some reading wherever I walk to, usually a cafe nearby.
+Sometimes I like to code a little more before bed, but I have noticed
+that it destroys my sleep.
 
-Anyway, this is my process. I could wake up a little bit later, but
-that really doesn't do any harm. I get right to what I would do. Maybe
-I will miss a focus session, I could pull that in later.
+Anyway, this is my process. I could wake up a little later, and that
+really does no harm. I get right to what I would have done. If I miss a
+focus session, I can fit it in later.
 
-I don't remember where I read this "To be able to do a certain thing,
-you have to be a certain person" or something along the lines.[fn:1]
-But this is basically what brought me to thinking about building my
-routine and sticking to it.
+I don't remember where I read this: "To be able to do a certain thing,
+you have to be a certain person", or something along those lines.[fn:1]
+But it is what got me thinking about building my routine and sticking
+to it.
 
 [fn:1] If I find out where I read it, I will add it here.

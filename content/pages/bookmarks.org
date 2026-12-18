@@ -4,19 +4,38 @@
 Personal blogs, articles, websites I like to revisit and are worth a
 visit for you as well.
 
-- David Foster Wallace: This is Water :: https://fs.blog/david-foster-wallace-this-is-water/
-- LessWrong community :: https://www.lesswrong.com/
-- Drew Devault's blog :: https://drewdevault.com/
-- Devine Lu Linvega's wiki :: https://wiki.xxiivv.com/site/home.html
-- Collection of maths notes :: https://toywiki.xyz/
-- Mathematical Functions Grimoire :: https://fungrim.org/
-- Roger Ebert's film list :: https://www.rogerebert.com/great-movies
-- Uses this :: https://usesthis.com/
-- Craig Mod :: https://craigmod.com/
-- Gwern Branwen's blog :: https://gwern.net/
-- Linus Lee's blog :: https://thesephist.com/
-- Dan Luu :: https://danluu.com/
-- Dave Gauer :: https://ratfactor.com/
-- Brandur Leach :: https://brandur.org/
-- Mr Karan :: https://mrkaran.dev/
-- Richard Feynman Electricity :: https://youtu.be/kS25vitrZ6g
+- [[https://fs.blog/david-foster-wallace-this-is-water/][David Foster Wallace: This is Water]] :: https://fs.blog/david-foster-wallace-this-is-water/
+- [[https://www.lesswrong.com/][LessWrong community]] :: https://www.lesswrong.com/
+- [[https://drewdevault.com/][Drew Devault's blog]] :: https://drewdevault.com/
+- [[https://wiki.xxiivv.com/site/home.html][Devine Lu Linvega's wiki]] :: https://wiki.xxiivv.com/site/home.html
+- [[https://toywiki.xyz/][Collection of maths notes]] :: https://toywiki.xyz/
+- [[https://fungrim.org/][Mathematical Functions Grimoire]] :: https://fungrim.org/
+- [[https://www.rogerebert.com/great-movies][Roger Ebert's film list]] :: https://www.rogerebert.com/great-movies
+- [[https://usesthis.com/][Uses this]] :: https://usesthis.com/
+- [[https://craigmod.com/][Craig Mod]] :: https://craigmod.com/
+- [[https://gwern.net/][Gwern Branwen's blog]] :: https://gwern.net/
+- [[https://thesephist.com/][Linus Lee's blog]] :: https://thesephist.com/
+- [[https://danluu.com/][Dan Luu]] :: https://danluu.com/
+- [[https://ratfactor.com/][Dave Gauer]] :: https://ratfactor.com/
+- [[https://brandur.org/][Brandur Leach]] :: https://brandur.org/
+- [[https://mrkaran.dev/][Mr Karan]] :: https://mrkaran.dev/
+- [[https://youtu.be/kS25vitrZ6g][Richard Feynman Electricity]] :: https://youtu.be/kS25vitrZ6g
+- [[https://jepsen.io/analyses][Jepsen analyses]] :: https://jepsen.io/analyses
+- [[https://aphyr.com/][Kyle Kingsbury (Aphyr)]] :: https://aphyr.com/
+- [[https://martin.kleppmann.com/][Martin Kleppmann]] :: https://martin.kleppmann.com/
+- [[https://brooker.co.za/blog/][Marc Brooker's blog]] :: https://brooker.co.za/blog/
+- [[https://muratbuffalo.blogspot.com/][Murat Demirbas on distributed systems]] :: https://muratbuffalo.blogspot.com/
+- [[https://lamport.azurewebsites.net/pubs/pubs.html][Leslie Lamport's papers]] :: https://lamport.azurewebsites.net/pubs/pubs.html
+- [[https://pages.cs.wisc.edu/~remzi/OSTEP/][Operating Systems: Three Easy Pieces]] :: https://pages.cs.wisc.edu/~remzi/OSTEP/
+- [[https://www.sqlite.org/arch.html][How SQLite works]] :: https://www.sqlite.org/arch.html
+- [[https://beej.us/guide/][Beej's guides]] :: https://beej.us/guide/
+- [[https://eli.thegreenplace.net/][Eli Bendersky]] :: https://eli.thegreenplace.net/
+- [[https://jvns.ca/][Julia Evans]] :: https://jvns.ca/
+- [[https://nullprogram.com/][Chris Wellons (null program)]] :: https://nullprogram.com/
+- [[https://matklad.github.io/][Alex Kladov (matklad)]] :: https://matklad.github.io/
+- [[https://lwn.net/][LWN.net]] :: https://lwn.net/
+- [[https://ciechanow.ski/][Bartosz Ciechanowski]] :: https://ciechanow.ski/
+- [[https://notes.andymatuschak.org/][Andy Matuschak's notes]] :: https://notes.andymatuschak.org/
+- [[https://worrydream.com/][Bret Victor]] :: https://worrydream.com/
+- [[https://www.3blue1brown.com/][3Blue1Brown]] :: https://www.3blue1brown.com/
+- [[https://www.quantamagazine.org/][Quanta Magazine]] :: https://www.quantamagazine.org/
