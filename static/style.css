@@ -16,7 +16,7 @@
 }
 
 /* --- colours ---------------------------------------------------------------
-   Five papers, each with its own checked ink, grey and red (4.5:1 or better).
+   Six papers, each with its own checked ink, grey and red (4.5:1 or better).
    Visitors get concrete, or black if their system is dark, until they press
    the badge on the home page. Rule: nothing below may name a colour directly
    unless it belongs to the drawing; use these variables.
@@ -24,26 +24,33 @@
    figure: backing for images, so transparent diagrams stay readable on black */
 :root {
   --paper: #d4d4d0; --paper-2: #c5c5c0; --ink: #1b2023; --ink-soft: #474e52; --red: #ad1010;
-  --logo: none; --figure: transparent; --banner: #000; color-scheme: light;
+  --logo: none; --figure: transparent; --banner: #1f3db5; --banner-ink: var(--paper); color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-colour]) {
-    --paper: #000000; --paper-2: #1c1c1c; --ink: #f4f3ee; --ink-soft: #a3a3a0; --red: #ff5a5a;
-    --logo: invert(1); --figure: #f4f3ee; --banner: #c81e1e; color-scheme: dark;
+    --paper: #0a0a0a; --paper-2: #1c1c1c; --ink: #ededed; --ink-soft: #a3a3a0; --red: #ff5a5a;
+    --logo: invert(1); --figure: #f4f3ee; --banner: #c81e1e; --banner-ink: var(--ink); color-scheme: dark;
   }
 }
 [data-colour="butter"] {
   --paper: #f3e7a4; --paper-2: #e6d88d; --ink: #1b2023; --ink-soft: #555a50; --red: #b81414;
+  --banner: #14553a;
 }
 [data-colour="fog"] {
   --paper: #cfdbe3; --paper-2: #bfcdd7; --ink: #1b2023; --ink-soft: #485157; --red: #b01010;
+  --banner: #f26a1b; --banner-ink: var(--ink);
 }
 [data-colour="salt"] {
   --paper: #f4f3ee; --paper-2: #e8e6dd; --ink: #1b2023; --ink-soft: #5b6469; --red: #c91a1a;
+  --banner: #000;
 }
 [data-colour="black"] {
-  --paper: #000000; --paper-2: #1c1c1c; --ink: #f4f3ee; --ink-soft: #a3a3a0; --red: #ff5a5a;
-  --logo: invert(1); --figure: #f4f3ee; --banner: #c81e1e; color-scheme: dark;
+  --paper: #0a0a0a; --paper-2: #1c1c1c; --ink: #ededed; --ink-soft: #a3a3a0; --red: #ff5a5a;
+  --logo: invert(1); --figure: #f4f3ee; --banner: #c81e1e; --banner-ink: var(--ink); color-scheme: dark;
+}
+[data-colour="acid"] {
+  --paper: #16002b; --paper-2: #2a0a4a; --ink: #ccff00; --ink-soft: #b794ff; --red: #00f0ff;
+  --logo: invert(1); --figure: #f4f3ee; --banner: #ff1fcf; --banner-ink: var(--paper); color-scheme: dark;
 }
 
 :root {
@@ -53,6 +60,9 @@
   --edge: 28px;          /* distance from the window edge */
   --measure: 500px;      /* reading column */
   --note-col: 210px;     /* sidenote column on wide screens */
+  /* every page begins a third of the way down the window; higher only when the window
+     is too short to hold the whole menu below that line */
+  --start: max(20px, min(33.333vh, 100vh - 320px));
 }
 
 * { box-sizing: border-box; }
@@ -78,6 +88,10 @@ a:hover { color: var(--red); }
 
 .side { position: fixed; left: var(--edge); top: var(--edge); }
 .side a { text-decoration: none; }
+/* the menu holds its place while the column scrolls past it */
+@media (min-width: 801px) {
+  body .side { position: sticky; top: var(--start); margin-top: var(--start); align-self: start; }
+}
 
 .logo { display: inline-block; }
 .logo img { display: block; width: 92px; height: auto; filter: var(--logo); }
@@ -85,6 +99,13 @@ a:hover { color: var(--red); }
 .menu, .links { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; }
 .menu a, .links a { padding: 2px 0; }
 .links { color: var(--ink-soft); }
+/* hover box in the drawing's backdrop colour, as wide as the logo;
+   the negative margin keeps the text where it was */
+@media (min-width: 801px) {
+  .menu a, .links a { padding: 2px 4px; margin: 0 -4px; }
+  .menu, .links { align-items: stretch; }
+  .menu a:hover, .links a:hover { background: var(--banner); color: var(--banner-ink); }
+}
 
 [data-page="words"] .menu a[href="/words/"],
 [data-page="reading"] .menu a[href="/reads/"],
@@ -105,6 +126,11 @@ body.landing {
 .home-text { grid-column: 2; align-self: center; padding: 40px 0; }
 .home-text p { margin: 0 0 1.5em; }
 .home-text .verse { margin: 0; color: var(--ink-soft); }
+/* logo and menu sit just left of the column, tops level with the drawing */
+@media (min-width: 801px) {
+  .landing .side { grid-area: 1 / 1; justify-self: end; margin-right: 16px; }
+  .home-text { grid-row: 1; align-self: start; padding-top: var(--start); }
+}
 
 /* a wide black frame over the text, cropped to head and shoulders */
 .picture { position: relative; aspect-ratio: 2 / 1; margin-bottom: 2.5em; overflow: hidden; background: var(--banner); }
@@ -130,6 +156,14 @@ body.reading {
   column-gap: 32px;
 }
 .page { grid-column: 2; min-width: 0; padding: var(--edge) 0 120px; overflow-wrap: break-word; }
+/* same place as on the home page */
+@media (min-width: 801px) {
+  .reading .side { grid-area: 1 / 1; justify-self: end; margin-right: 16px; }
+  /* the home page's centred 330px track, so the menu and the text start at the
+     same x on every page; the wider reading column runs on to the right */
+  body.reading { grid-template-columns: minmax(0, 1fr) 330px minmax(0, 1fr); }
+  .reading .page { grid-row: 1; width: var(--measure); padding-top: var(--start); padding-bottom: 40px; }
+}
 
 .art-title { font-size: inherit; line-height: inherit; font-weight: 600; margin: 0; }
 .art-date, .subtitle, .list-blurb { margin: 0; color: var(--ink-soft); }
@@ -153,8 +187,9 @@ article li p { margin-bottom: 0.4em; }
 article dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0.7em 20px; margin: 0 0 1.3em; }
 article dt { grid-column: 1; }
 article dd { grid-column: 2; margin: 0; color: var(--ink-soft); }
-[data-page="bookmarks"] dd a { text-decoration: none; }
-[data-page="bookmarks"] dd a:hover { text-decoration: underline; }
+/* name and address are both links, each filling its side of the row */
+[data-page="bookmarks"] :is(dt, dd) a { display: block; text-decoration: none; }
+[data-page="bookmarks"] :is(dt, dd) a:hover { text-decoration: underline; }
 
 article blockquote { margin: 1.8em 0; padding-left: 20px; border-left: 1px solid var(--ink); }
 article blockquote p:last-of-type { margin-bottom: 0; }
@@ -183,14 +218,14 @@ math[display="block"] { margin: 1.6em 0; overflow-x: auto; overflow-y: hidden; }
 /* --- sidenotes & margin notes ---------------------------------------------
    Numbered [fn:1] sidenotes double as citations; [fn::text] gives an
    unnumbered margin note. On wide screens they sit in the right margin;
-   below 1060px they collapse and toggle open inline (CSS only, no JS). */
+   below 1160px they collapse and toggle open inline (CSS only, no JS). */
 .sn-check { display: none; }
 .sn-toggle { cursor: pointer; }
 .sn-ref, .sn-num { font-size: 0.75em; line-height: 0; }
 .sn-ref, .mn-mark { color: var(--red); }
 .sidenote { font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
 
-@media (min-width: 1060px) {
+@media (min-width: 1160px) {
   .sidenote {
     float: right;
     clear: right;
@@ -200,7 +235,7 @@ math[display="block"] { margin: 1.6em 0; overflow-x: auto; overflow-y: hidden; }
   }
   .sn-toggle { cursor: default; }
 }
-@media (max-width: 1059.98px) {
+@media (max-width: 1159.98px) {
   .sidenote { display: none; }
   .sn-check:checked + .sidenote { display: block; margin: 0.8em 0; padding-left: 20px; border-left: 1px solid var(--ink); }
 }
@@ -239,7 +274,7 @@ h2.year { display: none; }   /* every row already carries its full date */
   .home-text { grid-area: text; padding: 36px var(--edge); max-width: 400px; justify-self: center; }
 
   body.reading { display: flex; flex-direction: column; }
-  .page { flex: 1; width: 100%; max-width: 560px; padding: 36px var(--edge) 64px; }
+  .page { margin: auto 0; width: 100%; max-width: 560px; padding: 36px var(--edge); }
   .article-wrap article { font-size: 15px; }
   article dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   article dd { grid-column: 1; margin-bottom: 1em; }

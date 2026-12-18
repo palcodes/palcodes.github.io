@@ -73,7 +73,7 @@
   <script>
     // The red badge on his strap steps through the page colours.
     document.getElementById('badge').addEventListener('click', function () {
-      var all = ['concrete', 'butter', 'fog', 'salt', 'black'];
+      var all = ['concrete', 'butter', 'fog', 'salt', 'black', 'acid'];
       var root = document.documentElement;
       var now = root.dataset.colour || (matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'concrete');
       var next = all[(all.indexOf(now) + 1) % all.length];
