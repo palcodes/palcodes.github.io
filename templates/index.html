@@ -90,12 +90,52 @@
       var pic = document.getElementById('picture');
       var pupils = pic.querySelectorAll('.pupil');
       pic.classList.add('alive');
+      // Circle him or shake the pointer about and he gets dizzy. Both
+      // counts drain away over a second or so, so ordinary movement never adds up.
+      var turned = 0, travelled = 0, last = null, dizzy = false;
+      function pester(e, r) {
+        var x = e.clientX, y = e.clientY;
+        var a = Math.atan2(y - (r.top + r.height * 0.33), x - (r.left + r.width / 2));
+        if (last) {
+          var keep = Math.exp(-(e.timeStamp - last.t) / 1200);
+          var da = a - last.a;
+          if (da > Math.PI) da -= 2 * Math.PI;
+          if (da < -Math.PI) da += 2 * Math.PI;
+          turned = turned * keep + da;
+          travelled = travelled * keep + Math.hypot(x - last.x, y - last.y);
+        }
+        last = { x: x, y: y, a: a, t: e.timeStamp };
+        // about two quick circles, or a good long scrub
+        if (Math.abs(turned) > 3.5 * Math.PI || travelled > 5000) spin(turned < 0 ? -1 : 1);
+      }
+      function spin(way) {
+        dizzy = true;
+        var start = performance.now();
+        (function frame(now) {
+          var t = now - start;
+          if (t > 2600) {
+            dizzy = false; turned = travelled = 0; last = null;
+            pupils.forEach(function (p) { p.style.transform = ''; });
+            pic.classList.add('blink');
+            setTimeout(function () { pic.classList.remove('blink'); }, 260);
+            return;
+          }
+          var wind = way * t / 90;
+          pupils.forEach(function (p, i) {
+            var w = wind + i * Math.PI;   // the eyes chase each other
+            p.style.transform = 'translate(' + (Math.cos(w) * 56).toFixed(1) + 'px,' + (Math.sin(w) * 34).toFixed(1) + 'px)';
+          });
+          requestAnimationFrame(frame);
+        })(start);
+      }
       function look(e) {
+        if (dizzy) return;
         var r = pic.getBoundingClientRect();
         var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 260));
         var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.33)) / 200));
         var s = 'translate(' + (dx * 56).toFixed(1) + 'px,' + (dy * 34).toFixed(1) + 'px)';
         pupils.forEach(function (p) { p.style.transform = s; });
+        pester(e, r);
       }
       document.addEventListener('pointermove', look);
       document.addEventListener('pointerdown', look);
