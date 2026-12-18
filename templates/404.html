@@ -13,8 +13,21 @@
   {{include:nav.html}}
   <main class="page">
     <h1 class="art-title">404</h1>
-    <p class="list-blurb">This page does not exist. Head <a href="/">home</a> or browse the
-    <a href="/words/">words</a>.</p>
+    <pre class="dump">Segmentation fault (core dumped)
+
+(gdb) bt
+#0  0x0000000000000194 in <span class="dump-red">find_page</span> (path="<span id="path">/this-page</span>")
+#1  0x00000000004011a6 in handle_request ()
+#2  0x0000000000401080 in main ()
+
+(gdb) p *page
+Cannot access memory at address 0x0</pre>
+    <p class="list-blurb">This page does not exist. <a href="/">return</a> to a safe
+    frame, or <a href="/words/">continue</a> with the words.</p>
   </main>
+  <script>
+    // textContent, so whatever was typed in the address stays plain text
+    document.getElementById('path').textContent = location.pathname.slice(0, 80);
+  </script>
 </body>
 </html>

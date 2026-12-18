@@ -47,6 +47,7 @@
       </svg>
       <button class="badge" id="badge" type="button" aria-label="Change the page colour"></button>
       </div>
+      <p class="mumble" id="mumble" aria-hidden="true"></p>
     </div>
     <p>
       I work on data and distributed systems for a living, which is a polite
@@ -92,7 +93,7 @@
       pic.classList.add('alive');
       // Circle him or shake the pointer about and he gets dizzy. Both
       // counts drain away over a second or so, so ordinary movement never adds up.
-      var turned = 0, travelled = 0, last = null, dizzy = false;
+      var turned = 0, travelled = 0, last = null, dizzy = false, crashed = false;
       function pester(e, r) {
         var x = e.clientX, y = e.clientY;
         var a = Math.atan2(y - (r.top + r.height * 0.33), x - (r.left + r.width / 2));
@@ -113,6 +114,7 @@
         var start = performance.now();
         (function frame(now) {
           var t = now - start;
+          if (!dizzy) return;           // segfault took over
           if (t > 2600) {
             dizzy = false; turned = travelled = 0; last = null;
             pupils.forEach(function (p) { p.style.transform = ''; });
@@ -129,7 +131,7 @@
         })(start);
       }
       function look(e) {
-        if (dizzy) return;
+        if (dizzy || crashed) return;
         var r = pic.getBoundingClientRect();
         var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 260));
         var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.33)) / 200));
@@ -139,6 +141,50 @@
       }
       document.addEventListener('pointermove', look);
       document.addEventListener('pointerdown', look);
+      var mumble = document.getElementById('mumble');
+      function say(text) { mumble.textContent = text; }
+      function rest() {
+        dizzy = false; turned = travelled = 0; last = null;
+        pupils.forEach(function (p) { p.style.transform = ''; });
+      }
+
+      // Left alone for ten seconds he lets a hint slip. Only worth doing for
+      // someone with a keyboard.
+      var idle;
+      function stir() {
+        clearTimeout(idle);
+        if (crashed) return;
+        say('');
+        if (matchMedia('(hover: hover)').matches) {
+          idle = setTimeout(function () { say('don\u2019t type\nsegfault\u2026'); }, 10000);
+        }
+      }
+      ['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach(function (name) {
+        addEventListener(name, stir, { passive: true });
+      });
+
+      // Type "segfault".
+      var typed = '';
+      addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+        typed = (typed + e.key.toLowerCase()).slice(-8);
+        if (typed !== 'segfault' || crashed) return;
+        typed = '';
+        crashed = true; rest(); clearTimeout(idle);
+        document.body.classList.add('segfault');
+        say('segmentation\nfault\n(core dumped)');
+        pupils[0].style.transform = 'translate(56px, 8px)';    // cross-eyed
+        pupils[1].style.transform = 'translate(-56px, 8px)';
+        setTimeout(function () {
+          crashed = false; rest();
+          document.body.classList.remove('segfault');
+          pic.classList.add('blink');
+          setTimeout(function () { pic.classList.remove('blink'); }, 260);
+          stir();
+        }, 2800);
+      });
+
+      stir();
       (function loop() {
         setTimeout(function () {
           pic.classList.add('blink');
@@ -146,6 +192,70 @@
           loop();
         }, 2800 + Math.random() * 3600);
       })();
+    })();
+  </script>
+  <script>
+    // Triple-click the logo: the page drops a few letters and has them resent.
+    (function () {
+      var logos = document.querySelectorAll('.side a[href="/"]');
+      if (!logos.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var busy = false;
+      logos.forEach(function (logo) {
+      logo.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      logo.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();               // this is already home
+        if (e.detail >= 3 && !busy) drop();
+      });
+      });
+      function drop() {
+        busy = true;
+        var walker = document.createTreeWalker(document.querySelector('.home-text'), NodeFilter.SHOW_TEXT);
+        var nodes = [], lost = [], n;
+        while ((n = walker.nextNode())) {
+          if (n.textContent.trim() && !n.parentNode.closest('svg, .mumble')) nodes.push(n);
+        }
+        nodes.forEach(function (node) {
+          var text = node.textContent, out = document.createDocumentFragment(), from = 0;
+          for (var i = 0; i < text.length; i++) {
+            if (!/\w/.test(text[i]) || Math.random() > 0.08) continue;
+            var gap = document.createElement('span');
+            gap.className = 'lost';
+            gap.textContent = text[i];
+            out.append(text.slice(from, i), gap);
+            lost.push(gap);
+            from = i + 1;
+          }
+          out.append(text.slice(from));
+          node.replaceWith(out);
+        });
+        var log = document.createElement('p');
+        log.className = 'netlog';
+        log.setAttribute('role', 'status');
+        log.textContent = 'packet loss: ' + lost.length + ' dropped';
+        document.body.append(log);
+        lost.sort(function () { return Math.random() - 0.5; });
+        var total = lost.length, got = 0;
+        setTimeout(function resend() {
+          var gap = lost.pop();
+          if (gap) {
+            gap.className = 'resent';
+            log.textContent = 'retransmitting ' + (++got) + '/' + total;
+            setTimeout(resend, 45);
+            return;
+          }
+          log.textContent = 'all packets received';
+          setTimeout(function () {
+            log.remove();
+            document.querySelectorAll('.home-text .resent').forEach(function (s) {
+              var parent = s.parentNode;
+              s.replaceWith(s.textContent);
+              parent.normalize();
+            });
+            busy = false;
+          }, 1600);
+        }, 1400);
+      }
     })();
   </script>
 </body>
