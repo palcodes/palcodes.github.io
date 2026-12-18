@@ -19,12 +19,28 @@ to travel, health and finance.
 
 What does reading give you? It builds perspective. It helps you
 understand what society thinks about the things that matter. It calms
-our ever-active brains. There is something truly therapeutic about
-being completely drawn into a white page of text that somehow builds a
-bridge between you and the writer. Across that bridge, you connect with
-someone who may be far more experienced in an art or a skill, and that
-inspires you to create something of your own. That is why this article
-exists.
+our ever-active brains. There is something deeply therapeutic about
+losing yourself in a white page of text that slowly builds a bridge
+between you and the writer. On the other side is often someone far
+more experienced in an art or a craft, and meeting them there makes
+you want to create something of your own.
+
+Crossing that bridge does not mean agreeing with everything you find
+on the other side. You can hold a writer's ideas up against what you
+have seen for yourself, and keep, change or drop them. Often, the
+point where you disagree is where your own view begins.
+
+Francis Bacon said it far better, some four hundred years ago, in his
+essay "Of Studies":
+
+#+begin_quote
+Read not to contradict and confute; nor to believe and take for
+granted; nor to find talk and discourse; but to weigh and consider.
+-- Francis Bacon
+#+end_quote
+
+To weigh and consider is the kind of reading I am after, and it is why
+this article exists.
 
 * Conclusion
 
