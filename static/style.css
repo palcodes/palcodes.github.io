@@ -104,7 +104,9 @@ a:hover { color: var(--red); }
 @media (min-width: 801px) {
   .menu a, .links a { padding: 2px 4px; margin: 0 -4px; }
   .menu, .links { align-items: stretch; }
-  .menu a:hover, .links a:hover { background: var(--banner); color: var(--banner-ink); }
+  /* "body .side" outweighs the red "you are here" rule below, which would
+     otherwise leave red text on the box */
+  body .side :is(.menu, .links) a:is(:hover, :focus-visible) { background: var(--banner); color: var(--banner-ink); }
 }
 
 [data-page="words"] .menu a[href="/words/"],
