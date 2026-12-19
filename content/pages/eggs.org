@@ -1,0 +1,69 @@
+#+TITLE: eggs
+#+DESCRIPTION: The things hidden on this site, given away.
+
+I would rather not be writing this page. An easter egg is meant to be
+found, not read about. But I have watched enough people use this site
+to know that nobody pokes at it, so here they are, oldest first. If you
+want to find them yourself, stop reading now. You won't, but the offer
+stands.
+
+* The eyes
+
+The first one. On the home page, the face beside the text follows your
+pointer around, which is not the egg; that is just manners. Move the
+pointer around him in circles, or shake it about like you are trying to
+get the last drop out of a bottle, and his eyes start spinning. Leave
+him alone for a bit and he comes round.
+
+* segfault
+
+Also on the home page. Type the word =segfault= while you are there.
+Nothing needs focus, just type it. He will not take it well.
+
+Since nobody would ever think to type that, he drops a hint if you sit
+on the home page for long enough without doing anything. The hint is
+reverse psychology, and it works on me every time. You will only see it
+with a mouse or trackpad; on a phone there is no keyboard waiting to be
+tempted.
+
+* Packet loss
+
+Click the logo on the home page three times, quickly. Clicking the logo
+normally takes you home, and you are already home, so I felt free to
+make it do something else. Some of the letters on the page go missing
+in transit and get sent again, one at a time, until the page is whole.
+No letters are harmed. I checked.
+
+* The 404 page
+
+Go to a page that doesn't exist. Instead of the usual apology, the site
+crashes and leaves you a core dump, with a backtrace showing exactly
+where your address went wrong. It does tell you how to get back. This
+is the least hidden of them all, which is why it is the one everyone
+has seen by accident.
+
+* strace
+
+The newest, and my favourite. Type =strace= on any page and a panel
+attaches to your visit and reports everything you do as system calls.
+Hovering, clicking, scrolling, resizing the window, selecting text,
+switching tabs, even sitting there doing nothing all show up. It
+follows you from page to page until you detach it, which you can work
+out for yourself. There is a hint in the name of the program, if you
+know it. If you don't, Escape also works.
+
+Try the theme button with it attached.
+
+* The ones that didn't make it
+
+There were others. He used to doze off if you left him long enough, the
+site knew when you lost your connection, and the page changed with the
+time of day. They were cut, mostly because I made them and then had to
+look at them. They are still in my stash, which is where bad ideas go
+to wait for a second chance they will not get.
+
+-----
+
+The idea of owning up to your easter eggs in a page like this is
+borrowed from [[https://mitxela.com/about][mitxela]], whose site has far
+better ones.

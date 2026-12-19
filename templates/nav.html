@@ -11,6 +11,20 @@
     <a href="https://github.com/palcodes">github</a>
     <a href="https://instagram.com/palcodes">pictures</a>
   </div>
+  <!-- desktop only: after a while, admit there is more to find -->
+  <a class="psst" href="/eggs/" hidden>psst. some things<br/>here are hidden</a>
+  <script>
+    (function () {
+      var psst = document.querySelector('.side .psst');
+      var fits = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 801px)').matches;
+      var store = function (s, k, v) { try { return v === undefined ? s.getItem(k) : s.setItem(k, v); } catch (e) {} };
+      if (location.pathname.indexOf('/eggs') === 0) { store(localStorage, 'eggs-found', '1'); return; }
+      if (!fits || store(localStorage, 'eggs-found')) return;
+      function show() { psst.hidden = false; requestAnimationFrame(function () { psst.classList.add('on'); }); store(sessionStorage, 'psst', '1'); }
+      if (store(sessionStorage, 'psst')) { psst.hidden = false; psst.classList.add('on', 'now'); }
+      else setTimeout(show, 30000);
+    })();
+  </script>
   <script src="/strace.js" defer></script>
 </header>
 <!-- phones only: the menu as book spines up the left edge -->

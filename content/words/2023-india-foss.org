@@ -2,16 +2,15 @@
 #+DATE: 2023-10-29
 #+SUBTITLE: Sessions, people and conversations from IndiaFOSS 2023.
 
-This is most probably the only event I have attended this year, and it
-was fun as always. I met some cool people and had some interesting
-conversations with students about how they are promoting Linux and BSD
-systems within their colleges, which I like a lot. I remember my time
-in college, when I would introduce the people around me to Linux and
-they would all look so baffled as to what that was. My college was
-third tier, which means there weren't many capable and interested
-students in my classes. But I would always find people like me who were
-into tech; I met some AI people and some blockchain people along the
-way. I digress.
+IndiaFOSS 2023 is most probably the only event I attended this year,
+and it was fun as always. I met some cool people, and the conversations
+I liked most were with students who are promoting Linux and BSD in
+their colleges. It took me back to my own college days, when I would
+show Linux to the people around me and get baffled looks in return.
+Here, nobody needed it explained, and a room full of people who get it
+is a rare thing. That is what these events are for, I think. What
+follows are my notes from the day: the announcements, and the sessions
+I sat in on.
 
 This year's IndiaFOSS started with the presenter talking about her
 personal experience with the FOSS community and how wonderful it has

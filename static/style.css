@@ -107,6 +107,13 @@ a { color: inherit; }
 .menu, .links { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; }
 .menu a, .links a { padding: 2px 0; }
 .links { color: var(--ink-soft); }
+/* absolutely placed under the links so it never moves the sidebar */
+.psst { position: absolute; top: 100%; left: 0; margin-top: 24px; white-space: nowrap; font-size: 12px; line-height: 1.5;
+  color: var(--ink-soft); opacity: 0; transition: opacity 1.6s ease; }
+.psst.on { opacity: .75; }
+.psst.on:is(:hover, :focus-visible) { opacity: 1; color: var(--red); }
+.psst.now { transition: none; }
+@media (prefers-reduced-motion: reduce) { .psst { transition: none; } }
 /* hover box in the drawing's backdrop colour, as wide as the logo;
    the negative margin keeps the text where it was */
 @media (min-width: 801px) {
